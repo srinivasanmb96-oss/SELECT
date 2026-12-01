@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="CHOSEEY Men's Style Studio - Shirts, T-Shirts and outfit matching.">
+<title>CHOSEEY — Men's Style Studio</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./styles.css?v=4">
+</head>
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="site-header">
+<a class="logo" href="#">chose<span>ey</span><i>.</i></a>
+<span class="header-tag">MEN'S STYLE STUDIO</span>
+</header>
+
+<main>
+
+<!-- WELCOME -->
+<section id="welcome" class="screen welcome-screen">
+<div class="welcome-copy">
+<p class="eyebrow">YOUR STYLE, YOUR RULES</p>
+<h1>Wear colours.<br><span>Own the moment.</span></h1>
+<p class="lead">Discover Shirts, T-Shirts and matching pants with AI-powered colour styling.</p>
+<button id="startBtn" class="btn btn-primary">Build my outfit ↗</button>
+<div class="trust-note">Photo colour detection + manual selection</div>
+</div>
+
+<div class="hero-art">
+<div class="orbit orbit-a"></div>
+<div class="orbit orbit-b"></div>
+<div class="look-card look-main">
+<div class="look-shirt"></div>
+<div class="look-pants"></div>
+<div class="look-shoes"></div>
+<span>THE EVERYDAY EDIT</span>
+</div>
+<div class="float-chip chip-top"><b>01</b> Find your colour</div>
+<div class="float-chip chip-bottom"><b>02</b> Match your fit</div>
+</div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio" class="screen studio-screen hidden">
+
+<div class="section-heading">
+<p class="eyebrow">THE CHOSEEY FIT FINDER</p>
+<h2>Let's build your look<span>.</span></h2>
+<p>Upload a photo or choose your favourite colours.</p>
+</div>
+
+<div class="steps">
+<span class="step active" data-step="1">01 <b>Photo</b></span>
+<i></i>
+<span class="step" data-step="2">02 <b>Your tone</b></span>
+<i></i>
+<span class="step" data-step="3">03 <b>Colours</b></span>
+</div>
+
+<div class="studio-grid">
+
+<!-- PHOTO -->
+<section class="panel photo-panel">
+<div class="panel-title">
+<span class="number">01</span>
+<div>
+<h3>Upload clothing photo</h3>
+<p>Optional — JPG, PNG or WEBP.</p>
+</div>
+</div>
+
+<label class="upload-zone" for="dressPhoto">
+<input id="dressPhoto" type="file" accept="image/png,image/jpeg,image/webp">
+<span class="upload-icon">↑</span>
+<strong>Tap to upload your dress</strong>
+<small>Maximum 8 MB</small>
+</label>
+
+<div id="previewWrap" class="preview-wrap hidden">
+<img id="photoPreview" alt="Clothing preview">
+<div class="preview-actions">
+<span id="fileName"></span>
+<button id="removePhoto" class="text-button" type="button">Remove</button>
+</div>
+</div>
+
+<button id="detectBtn" class="btn btn-secondary" disabled>Detect clothing colour ✦</button>
+<div id="detectStatus" class="status hidden" role="status"></div>
+
+<div id="detectedCard" class="detected-card hidden">
+<div id="detectedSwatch" class="detected-swatch"></div>
+<div class="detected-copy">
+<b id="detectedName">Detected colour</b>
+<small id="detectedHex">#000000</small>
+<small id="confidenceText"></small>
+</div>
+<span class="detected-check">✓</span>
+</div>
+
+<p class="microcopy">Colour detection is an estimate. You can select a colour manually.</p>
+</section>
+
+<!-- PREFERENCES -->
+<section class="panel preferences-panel">
+
+<div class="panel-title">
+<span class="number">02</span>
+<div>
+<h3>Choose your skin tone</h3>
+<p>For personalised colour suggestions.</p>
+</div>
+</div>
+
+<div id="skinOptions" class="skin-options">
+<button class="skin-option selected" data-skin="Light" type="button"><span style="--skin:#F1D1B5"></span><b>Light</b></button>
+<button class="skin-option" data-skin="Medium" type="button"><span style="--skin:#D9A77F"></span><b>Medium</b></button>
+<button class="skin-option" data-skin="Dusky" type="button"><span style="--skin:#A96F4D"></span><b>Dusky</b></button>
+<button class="skin-option" data-skin="Deep" type="button"><span style="--skin:#70452F"></span><b>Deep</b></button>
+</div>
+
+<div class="panel-title compact-title">
+<span class="number">03</span>
+<div>
+<h3>What do you want to match?</h3>
+<p>Select your clothing category.</p>
+</div>
+</div>
+
+<!-- CLOTHING CATEGORIES -->
+<div class="choice-tabs" role="group" aria-label="Clothing category">
+<button class="choice-tab active" data-mode="shirt" type="button">Shirts</button>
+<button class="choice-tab" data-mode="tshirt" type="button">T-Shirts</button>
+<button class="choice-tab" data-mode="pants" type="button">Pants</button>
+<button class="choice-tab" data-mode="both" type="button">Both</button>
+</div>
+
+<div id="manualArea">
+<div class="manual-label" id="manualLabel">Choose your shirt colour</div>
+<div id="colourPalette" class="colour-palette"></div>
+
+<div class="selected-colour">
+<span id="selectedDot"></span>
+<span>Selected: <b id="selectedColourName">Navy</b></span>
+<button id="clearDetected" class="text-button" type="button">Manual colour</button>
+</div>
+</div>
+
+<div class="field-row">
+<label>Occasion
+<select id="occasion">
+<option>College</option>
+<option>Casual day out</option>
+<option>Office / Interview</option>
+<option>Party</option>
+<option>Date</option>
+<option>Traditional function</option>
+</select>
+</label>
+
+<label>Style
+<select id="style">
+<option value="balanced">Balanced</option>
+<option value="bold">Bold</option>
+<option value="minimal">Minimal</option>
+</select>
+</label>
+</div>
+
+
+<div class="garment-details">
+  <div class="garment-details-heading">
+    <h3>Garment details</h3>
+    <p>Choose the details of your original clothing. AI will use these as styling instructions.</p>
+  </div>
+  <div class="field-row">
+    <label>Design / Pattern
+      <select id="garmentDesign">
+        <option value="Plain">Plain</option><option value="Striped">Striped</option><option value="Checked">Checked</option><option value="Printed">Printed</option><option value="Patterned">Patterned</option><option value="Other">Other design</option>
+      </select>
+    </label>
+    <label>Material
+      <select id="garmentMaterial">
+        <option value="Cotton">Cotton</option><option value="Polyester">Polyester</option><option value="Linen">Linen</option><option value="Denim">Denim</option><option value="Cotton blend">Cotton blend</option><option value="Other / Unknown">Other / Unknown</option>
+      </select>
+    </label>
+  </div>
+  <div class="field-row">
+    <label>Sleeves
+      <select id="garmentSleeves">
+        <option value="Full sleeves">Full sleeves</option><option value="Half sleeves">Half sleeves</option><option value="Sleeveless">Sleeveless</option><option value="Not applicable">Not applicable</option>
+      </select>
+    </label>
+    <label>Collar / Neck
+      <select id="garmentCollar">
+        <option value="Standard shirt collar">Standard shirt collar</option><option value="Polo collar">Polo collar</option><option value="Mandarin collar">Mandarin collar</option><option value="Round neck">Round neck</option><option value="V-neck">V-neck</option><option value="No collar / Other">No collar / Other</option>
+      </select>
+    </label>
+  </div>
+  <div class="field-row">
+    <label>Fit
+      <select id="garmentFit">
+        <option value="Regular fit">Regular fit</option><option value="Slim fit">Slim fit</option><option value="Oversized fit">Oversized fit</option><option value="Relaxed fit">Relaxed fit</option>
+      </select>
+    </label>
+    <label>Pants type
+      <select id="pantsType">
+        <option value="Auto">Auto choose</option><option value="Formal trousers">Formal trousers</option><option value="Casual pants / jeans">Casual pants / jeans</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<button id="recommendBtn" class="btn btn-primary full-width">Show my colour matches ✦</button>
+
+</section>
+</div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="screen results-screen hidden">
+
+<div class="results-top">
+<div>
+<p class="eyebrow">YOUR PERSONAL COLOUR EDIT</p>
+<h2>Your outfit, <span>sorted.</span></h2>
+<p id="resultSummary" class="lead-small"></p>
+</div>
+<button id="editBtn" class="btn btn-ghost">← Edit choices</button>
+</div>
+
+<div id="resultsGrid" class="results-grid"></div>
+
+<!-- AI PREVIEWS -->
+<section id="ai-preview" class="ai-preview">
+<div class="ai-preview-heading">
+<p class="eyebrow">AI STYLE STUDIO</p>
+<h3>Visualize your outfit.</h3>
+<p>Preview your selected Shirt or T-Shirt with matching pants.</p>
+</div>
+
+<div class="ai-preview-grid">
+
+<article class="ai-preview-card">
+<h4>AI Model Preview</h4>
+<p>See an adult fashion model wearing your outfit.</p>
+<div class="ai-image-container">
+<div id="aiModelPlaceholder" class="ai-image-placeholder">
+<span>✦</span>Your model preview will appear here.
+</div>
+<img id="aiModelImage" class="hidden" alt="AI fashion model">
+</div>
+<button id="generateModelBtn" class="btn btn-primary">Generate AI Model ✨</button>
+<div id="aiModelStatus" class="ai-preview-status" role="status"></div>
+</article>
+
+<article class="ai-preview-card">
+<h4>Complete Outfit Preview</h4>
+<p>See your outfit as a fashion flat-lay.</p>
+<div class="ai-image-container">
+<div id="aiOutfitPlaceholder" class="ai-image-placeholder">
+<span>✦</span>Your outfit preview will appear here.
+</div>
+<img id="aiOutfitImage" class="hidden" alt="AI outfit preview">
+</div>
+<button id="generateOutfitBtn" class="btn btn-primary">Generate Outfit ✨</button>
+<div id="aiOutfitStatus" class="ai-preview-status" role="status"></div>
+</article>
+
+</div>
+</section>
+
+<div class="result-foot">
+<p>Colour suggestions are styling guidance. Actual colours may vary with fabric and lighting.</p>
+<button id="startOverBtn" class="text-button">Start a new look ↗</button>
+</div>
+
+</section>
+</main>
+
+<footer>choseey <span>·</span> Find your colours. Build your confidence.</footer>
+
+<script src="./app.js?v=7"></script>
+</body>
+</html>
