@@ -2,7 +2,7 @@
 function initChoosey() {
   "use strict";
 
-  const API = "https://choosey-end.onrender.com";
+  const API = "https://choosey-updated-backend.onrender.com"
   const palette = [
     {name:"Black",hex:"#17191F"},{name:"White",hex:"#F1F0E9"},
     {name:"Navy",hex:"#243B64"},{name:"Sky Blue",hex:"#75C9E8"},
